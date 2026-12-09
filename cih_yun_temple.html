@@ -11,6 +11,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
   <script>
+    function handleSacredImgError(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = 'true';
+      const svgFallback = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="100%" height="100%">
+          <rect width="300" height="360" fill="#2A0E24"/>
+          <circle cx="150" cy="145" r="95" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="150" cy="145" r="72" fill="#D4AF37" fill-opacity="0.15" stroke="#E5C168" stroke-width="1.2"/>
+          <circle cx="150" cy="108" r="18" fill="#E5C168"/>
+          <path d="M115 245 L128 135 C135 126, 165 126, 172 135 L185 245 Z" fill="#D4AF37"/>
+          <path d="M95 260 Q150 238 205 260 Q185 282 150 282 Q115 282 95 260 Z" fill="#E5C168"/>
+          <text x="150" y="325" text-anchor="middle" fill="#E5C168" font-family="serif" font-size="15" font-weight="bold">千手千眼觀世音菩薩</text>
+        </svg>`;
+      imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgFallback);
+    }
+
     tailwind.config = {
       theme: {
         extend: {
@@ -608,12 +624,17 @@
 
         <!-- ==================== TAB 1: 一般神明慶典祝壽供品與贊助人登記 ==================== -->
         <div id="panel-general" class="reg-panel">
-          <div class="border-b border-parchment-border pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="border-b border-parchment-border pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-plum-dark">神明慶典祝壽供品與贊助人登記</h3>
               <p class="text-xs sm:text-sm text-ink-muted mt-1">可複選祝壽水果、鮮花、香塔與供品，由本宮代為敬獻於神案並書寫疏文稟報</p>
             </div>
-            <span class="self-start sm:self-center px-3 py-1 rounded-lg bg-plum/10 text-plum font-bold text-xs shrink-0">可複選多項供品</span>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="openDriveStatsModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow transition cursor-pointer">
+                <span>📊 Google Drive 統計總表</span>
+              </button>
+              <span class="px-3 py-1.5 rounded-xl bg-plum/10 text-plum font-bold text-xs">可複選多項供品</span>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
@@ -622,9 +643,29 @@
             <div class="lg:col-span-5">
               <form id="form-general" onsubmit="handleFormSubmit(event, 'general')" class="bg-white rounded-2xl p-4 sm:p-6 border border-gold/50 shadow-sacred lg:sticky lg:top-24 space-y-4">
                 <h4 class="font-serif-tc text-lg font-bold text-plum-dark border-b border-parchment-border pb-2.5 flex items-center gap-2">
-                  <span class="w-2 h-5 bg-vermilion rounded-sm"></span>
-                  <span>祝壽贊助人登記表</span>
+                  <span class="w-2 h-5 bg-gold rounded-sm"></span>
+                  <span>祝壽供品贊助人登記表</span>
                 </h4>
+
+                <div>
+                  <label class="block text-xs font-bold text-ink mb-1">恭祝聖神 / 慶典名稱 <span class="text-vermilion">*</span></label>
+                  <select id="gen-deity" required class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border text-sm bg-parchment/40 focus:outline-none focus:border-plum">
+                    <option value="千手千眼觀世音菩薩">千手千眼觀世音菩薩（本宮主神）</option>
+                    <option value="樹林慈雲宮宮慶祝壽">樹林慈雲宮宮慶（農曆三月十九日）</option>
+                    <option value="瑤池金母娘娘">瑤池金母娘娘（農曆七月十八日）</option>
+                    <option value="地母娘娘">地母娘娘（農曆十月十八日）</option>
+                    <option value="驪山老母娘娘">驪山老母娘娘（農曆六月十五日）</option>
+                    <option value="九天玄女娘娘">九天玄女娘娘（農曆二月十五日／八月十八日）</option>
+                    <option value="天上聖母娘娘">天上聖母娘娘（農曆三月廿三日）</option>
+                    <option value="天官武財神">天官武財神（農曆三月十五日）</option>
+                    <option value="中壇元帥（三太子）">中壇元帥（農曆九月初九日）</option>
+                    <option value="關聖帝君">關聖帝君（農曆六月廿四日）</option>
+                    <option value="蓮花太子">蓮花太子（農曆四月初八日）</option>
+                    <option value="斗母星君">斗母星君（農曆九月初九日）</option>
+                    <option value="虎爺將軍">虎爺將軍（農曆六月初六日）</option>
+                    <option value="列位尊神日常敬獻">列位尊神日常敬獻</option>
+                  </select>
+                </div>
 
                 <div class="p-3.5 rounded-xl bg-parchment border border-parchment-border">
                   <div class="flex items-center justify-between text-xs font-bold text-plum mb-1.5">
@@ -632,37 +673,17 @@
                     <span id="general-count-badge">0 項</span>
                   </div>
                   <div id="general-selected-list" class="text-xs text-ink-muted space-y-1 max-h-28 overflow-y-auto">
-                    尚未勾選供品，請於左側點選祝壽項目
+                    請於左側勾選祝壽水果、鮮花、香塔或供品
                   </div>
                   <div class="mt-2.5 pt-2 border-t border-parchment-border flex items-center justify-between">
-                    <span class="text-xs font-bold text-ink">功德總金額</span>
+                    <span class="text-xs font-bold text-ink">隨喜功德總計</span>
                     <span class="font-serif-tc text-xl font-bold text-vermilion">NT$ <span id="general-total">0</span></span>
                   </div>
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-ink mb-1">恭祝聖誕神明 <span class="text-vermilion">*</span></label>
-                  <select id="gen-deity" required class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border bg-parchment/40 text-sm focus:outline-none focus:border-plum">
-                    <option value="千手千眼觀世音菩薩">千手千眼觀世音菩薩</option>
-                    <option value="樹林慈雲宮宮慶祝壽">樹林慈雲宮宮慶祝壽</option>
-                    <option value="瑤池金母娘娘">瑤池金母娘娘</option>
-                    <option value="地母娘娘">地母娘娘</option>
-                    <option value="驪山老母娘娘">驪山老母娘娘</option>
-                    <option value="九天玄女娘娘">九天玄女娘娘</option>
-                    <option value="天上聖母娘娘">天上聖母娘娘</option>
-                    <option value="天官武財神">天官武財神</option>
-                    <option value="中壇元帥（三太子）">中壇元帥（三太子）</option>
-                    <option value="關聖帝君">關聖帝君</option>
-                    <option value="蓮花太子">蓮花太子</option>
-                    <option value="斗母星君">斗母星君</option>
-                    <option value="虎爺將軍">虎爺將軍</option>
-                    <option value="慈雲宮列位尊神">慈雲宮列位尊神</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-ink mb-1">贊助人姓名（可填「〇〇〇 闔家」）<span class="text-vermilion">*</span></label>
-                  <input type="text" id="gen-name" required placeholder="例如：王大明 闔家" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border text-sm focus:outline-none focus:border-plum" />
+                  <label class="block text-xs font-bold text-ink mb-1">贊助人 / 功德主芳名（可填「〇〇〇 闔家」）<span class="text-vermilion">*</span></label>
+                  <input type="text" id="gen-name" required placeholder="例如：林俊宏 闔家" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border text-sm focus:outline-none focus:border-plum" />
                 </div>
 
                 <div>
@@ -672,16 +693,16 @@
 
                 <div>
                   <label class="block text-xs font-bold text-ink mb-1">居住地址（疏文稟報用）<span class="text-vermilion">*</span></label>
-                  <input type="text" id="gen-address" required placeholder="請輸入縣市鄉鎮區及完整地址" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border text-sm focus:outline-none focus:border-plum" />
+                  <input type="text" id="gen-address" required placeholder="請輸入完整居住地址" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border text-sm focus:outline-none focus:border-plum" />
                 </div>
 
                 <div>
                   <label class="block text-xs font-bold text-ink mb-1">祈願疏文內容</label>
-                  <textarea id="gen-wish" rows="2" placeholder="祈求闔家平安、身體健康、事業順遂..." class="w-full px-3.5 py-2 rounded-xl border border-parchment-border text-sm focus:outline-none focus:border-plum">祈求闔家平安吉祥、消災解厄、萬事如意</textarea>
+                  <textarea id="gen-wish" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-parchment-border text-sm focus:outline-none focus:border-plum">祈求闔家平安、身體健康、事業順遂、萬事如意</textarea>
                 </div>
 
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-plum to-plum-dark text-gold-light font-bold text-base shadow-lg hover:brightness-110 transition cursor-pointer">
-                  確認送出祝壽登記
+                  確認送出祝壽供品登記
                 </button>
               </form>
             </div>
@@ -690,14 +711,12 @@
 
         <!-- ==================== TAB 2: 年度斗母星君斗燈登記 ==================== -->
         <div id="panel-doulamp" class="reg-panel hidden">
-          <div class="border-b border-parchment-border pb-4 mb-6">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-plum-dark">年度斗母星君斗燈登記</h3>
-                <p class="text-xs sm:text-sm text-ink-muted mt-1">禮斗祈福源遠流長，藉斗母星君與南北斗星君神威庇佑，祈求元辰光彩、消災延壽、福慧雙增</p>
-              </div>
-              <span class="px-3 py-1 rounded-lg bg-gold/20 text-gold-dark font-bold text-xs">農曆九月初九斗母星君聖誕啟斗</span>
+          <div class="border-b border-parchment-border pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-plum-dark">年度斗母星君斗燈登記</h3>
+              <p class="text-xs sm:text-sm text-ink-muted mt-1">禮斗祈福・消災延壽・元辰光彩，全年早晚誦經迴向斗主</p>
             </div>
+            <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-gold/20 text-gold-dark font-bold text-xs">農曆九月初九斗母星君聖誕啟建</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
@@ -861,15 +880,15 @@
                 </div>
 
                 <div class="pt-3 border-t border-parchment-border">
-                  <span class="block font-serif-tc font-bold text-plum-dark text-sm mb-2">法會圓滿後供品處理方式</span>
+                  <span class="block text-xs font-bold text-ink mb-2">法會圓滿後普渡供品處理方式</span>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-parchment-border bg-parchment/40 cursor-pointer">
-                      <input type="radio" name="pudu-handling" value="愛心轉贈弱勢社福" checked class="accent-plum shrink-0" />
-                      <span class="text-xs sm:text-sm font-medium text-ink">愛心轉贈弱勢社福（廣結善緣）</span>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-parchment-border bg-parchment/40 cursor-pointer hover:border-plum">
+                      <input type="radio" name="pudu-handling" value="愛心轉贈弱勢社福" checked class="accent-plum w-4 h-4 shrink-0" />
+                      <span class="text-xs font-bold text-plum-dark">愛心轉贈弱勢社福（推薦）</span>
                     </label>
-                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-parchment-border bg-parchment/40 cursor-pointer">
-                      <input type="radio" name="pudu-handling" value="親自到宮領回平安供品" class="accent-plum shrink-0" />
-                      <span class="text-xs sm:text-sm font-medium text-ink">親自到宮領回平安供品</span>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-parchment-border bg-parchment/40 cursor-pointer hover:border-plum">
+                      <input type="radio" name="pudu-handling" value="法會後親自到宮領回" class="accent-plum w-4 h-4 shrink-0" />
+                      <span class="text-xs font-bold text-ink">法會圓滿後親自到宮領回</span>
                     </label>
                   </div>
                 </div>
@@ -879,23 +898,23 @@
             <div class="lg:col-span-5">
               <form id="form-pudu" onsubmit="handleFormSubmit(event, 'pudu')" class="bg-white rounded-2xl p-4 sm:p-6 border border-gold/50 shadow-sacred space-y-4">
                 <h4 class="font-serif-tc text-lg font-bold text-plum-dark border-b border-parchment-border pb-2.5 flex items-center gap-2">
-                  <span class="w-2 h-5 bg-plum rounded-sm"></span>
-                  <span>中元普渡贊普登記表</span>
+                  <span>🌾</span>
+                  <span>七月普渡贊普登記表</span>
                 </h4>
 
-                <div class="p-3.5 rounded-xl bg-parchment border border-parchment-border flex items-center justify-between">
-                  <div>
-                    <span id="pudu-selected-title" class="font-serif-tc font-bold text-plum text-base block">慈悲平安贊普桌</span>
-                    <span class="text-xs text-ink-muted">數量：<span id="pudu-summary-qty">1</span> 份</span>
+                <div class="p-3.5 rounded-xl bg-parchment border border-parchment-border space-y-1">
+                  <div class="flex items-center justify-between text-xs text-ink-muted">
+                    <span>已選贊普方案</span>
+                    <span>數量：<strong id="pudu-summary-qty" class="text-plum-dark">1</strong> 份</span>
                   </div>
-                  <div class="text-right">
-                    <span class="text-xs text-ink-muted block">贊普總金額</span>
+                  <div class="flex items-center justify-between">
+                    <span id="pudu-selected-title" class="font-serif-tc font-bold text-plum text-sm sm:text-base">慈悲平安贊普桌</span>
                     <span class="font-serif-tc font-bold text-vermilion text-xl">NT$ <span id="pudu-total">1,000</span></span>
                   </div>
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-ink mb-1">贊普功德主姓名（可填「〇〇〇 闔家」）<span class="text-vermilion">*</span></label>
+                  <label class="block text-xs font-bold text-ink mb-1">贊普功德主芳名（可填「〇〇〇 闔家」）<span class="text-vermilion">*</span></label>
                   <input type="text" id="pd-name" required placeholder="例如：吳建志 闔家" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border text-sm focus:outline-none focus:border-plum" />
                 </div>
 
@@ -905,13 +924,13 @@
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-ink mb-1">居住地址（疏文稟報用）<span class="text-vermilion">*</span></label>
-                  <input type="text" id="pd-address" required placeholder="請輸入完整地址" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border text-sm focus:outline-none focus:border-plum" />
+                  <label class="block text-xs font-bold text-ink mb-1">居住地址（普渡旗與疏文用）<span class="text-vermilion">*</span></label>
+                  <input type="text" id="pd-address" required placeholder="請輸入完整居住地址" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-border text-sm focus:outline-none focus:border-plum" />
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-ink mb-1">超薦對象 / 祈福迴向詞</label>
-                  <textarea id="pd-wish" rows="2" placeholder="例如：迴向〇〇氏歷代祖先、累世冤親債主、闔家平安..." class="w-full px-3.5 py-2 rounded-xl border border-parchment-border text-sm focus:outline-none focus:border-plum">祈求冥陽兩利、歷代祖先離苦得樂、闔家平安吉祥</textarea>
+                  <label class="block text-xs font-bold text-ink mb-1">超薦迴向對象 / 祈願備註</label>
+                  <textarea id="pd-wish" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-parchment-border text-sm focus:outline-none focus:border-plum">祈求冥陽兩利、歷代祖先離苦得樂、闔家平安健康</textarea>
                 </div>
 
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-plum to-plum-dark text-gold-light font-bold text-base shadow-lg hover:brightness-110 transition cursor-pointer">
@@ -928,14 +947,17 @@
 
   <!-- ==================== 6. 功德芳名錄 (PUBLIC HONOR ROLL) ==================== -->
   <section id="honor-roll" class="py-14 sm:py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
       <div>
         <span class="inline-block px-3 py-1 rounded-full bg-vermilion/10 text-vermilion font-semibold text-xs tracking-widest mb-2">MERIT HONOR ROLL</span>
         <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-plum-dark tracking-wider">功德芳名錄</h2>
-        <p class="text-xs sm:text-sm text-ink-muted mt-1.5">感恩十方善信大德護持樹林慈雲宮，芳名永誌・福澤綿長</p>
+        <p class="text-xs sm:text-sm text-ink-muted mt-1.5">感恩十方善信大德護持樹林慈雲宮，功德無量、福澤綿長（支援即時刪除管理與雲端試算表匯出）</p>
       </div>
 
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="openDriveStatsModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow cursor-pointer">
+          📊 Google Drive 統計總表
+        </button>
         <button onclick="filterHonorRoll('all')" data-honor="all" class="honor-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-vermilion text-white shadow cursor-pointer">全部芳名</button>
         <button onclick="filterHonorRoll('觀音聖誕祝壽')" data-honor="觀音聖誕祝壽" class="honor-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-ink border border-parchment-border hover:bg-vermilion/10 cursor-pointer">觀音聖誕祝壽</button>
         <button onclick="filterHonorRoll('神明慶典祝壽')" data-honor="神明慶典祝壽" class="honor-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-ink border border-parchment-border hover:bg-vermilion/10 cursor-pointer">神明慶典祝壽</button>
@@ -944,63 +966,212 @@
       </div>
     </div>
 
-    <div id="honor-roll-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- Populated dynamically via JS -->
-    </div>
-
-    <div class="mt-8 text-center">
-      <button onclick="openHonorModal()" class="px-6 py-3 rounded-xl bg-white hover:bg-parchment-dark text-plum-dark font-bold text-sm border border-gold shadow-sm transition cursor-pointer">
-        檢視完整功德芳名錄與憑證查詢 →
-      </button>
-    </div>
+    <div id="honor-roll-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
   </section>
 
-  <!-- ==================== 7. FOOTER (宮廟資訊與聯絡頁尾) ==================== -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="bg-plum-dark text-parchment border-t-4 border-gold">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gold/25">
         <div>
-          <h3 class="font-serif-tc text-2xl font-bold text-gold-light tracking-widest">樹林慈雲宮</h3>
-          <p class="text-xs tracking-[0.25em] text-parchment/70 mt-1">CIH YUN TEMPLE</p>
-          <p class="text-sm text-parchment/85 mt-4 leading-relaxed">
+          <div class="flex items-center gap-3">
+            <span class="font-serif-tc text-2xl font-bold text-gold-light tracking-wider">樹林慈雲宮</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-vermilion text-white">CIH YUN TEMPLE</span>
+          </div>
+          <p class="text-xs sm:text-sm text-parchment/80 mt-3 leading-relaxed">
             主祀：千手千眼觀世音菩薩<br/>
-            創立：中華民國93年農曆3月19日<br/>
-            法語：慈雲廣佈施甘露，法澤普照潤萬民
+            創立於：中華民國九十三年農曆三月十九日<br/>
+            慈雲廣佈施甘露，法澤普照潤萬民
           </p>
         </div>
 
         <div>
-          <h4 class="font-serif-tc text-base font-bold text-gold-light mb-3">服務項目</h4>
-          <ul class="space-y-2 text-sm text-parchment/80">
-            <li><a href="#services" onclick="switchRegTab('general')" class="hover:text-gold-light transition">• 各神明慶典祝壽水果・鮮花・香塔・供品</a></li>
-            <li><a href="#services" onclick="switchRegTab('doulamp')" class="hover:text-gold-light transition">• 年度斗母星君斗燈安奉登記</a></li>
-            <li><a href="#services" onclick="switchRegTab('guanyin')" class="hover:text-gold-light transition">• 二月十九日觀世音菩薩聖誕祝壽登記</a></li>
-            <li><a href="#services" onclick="switchRegTab('pudu')" class="hover:text-gold-light transition">• 七月慶讚中元普渡法會贊普登記</a></li>
+          <h4 class="font-serif-tc font-bold text-gold-light text-base mb-3">參拜與服務時間</h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-parchment/80">
+            <li>• 每日開放參拜：上午 07:00 至 晚間 21:00</li>
+            <li>• 農曆初一、十五及神明聖誕：全天誦經團拜祈福</li>
+            <li>• 服務項目：祝壽供品登記、年度斗燈、中元普渡贊普</li>
           </ul>
         </div>
 
         <div>
-          <h4 class="font-serif-tc text-base font-bold text-gold-light mb-3">參拜與服務資訊</h4>
-          <div class="space-y-2 text-sm text-parchment/80">
-            <p>宮址：新北市樹林區（歡迎十方善信蒞臨參香禮拜）</p>
-            <p>開放參拜時間：每日 07:00 – 21:00</p>
-            <p>線上登記說明：送出表單後可即時保存或列印電子祈福憑證，本宮將依疏文如期敬獻稟報。</p>
+          <h4 class="font-serif-tc font-bold text-gold-light text-base mb-3">宮址資訊</h4>
+          <p class="text-xs sm:text-sm text-parchment/80 leading-relaxed">
+            新北市樹林區・樹林慈雲宮<br/>
+            歡迎十方善信大德蒞臨參香禮佛、共沐佛恩。
+          </p>
+          <div class="mt-4">
+            <a href="#services" class="inline-block px-4 py-2 rounded-xl bg-gold text-plum-dark font-bold text-xs hover:brightness-110 transition">
+              立即線上祈福登記
+            </a>
           </div>
         </div>
       </div>
 
-      <div class="mt-10 pt-6 border-t border-gold/25 flex flex-col sm:flex-row items-center justify-between text-xs text-parchment/65 gap-2 text-center">
-        <span>© 樹林慈雲宮 CIH YUN TEMPLE 版權所有</span>
-        <span>恭祝十方善信大德・闔家平安・福慧雙增</span>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-parchment/60 gap-2">
+        <p>© 樹林慈雲宮 CIH YUN TEMPLE. All Rights Reserved.</p>
+        <p>大慈大悲千手千眼觀世音菩薩護佑闔家平安</p>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL 1: CHRONICLE READER MODAL ==================== -->
-  <div id="chronicle-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="relative max-w-2xl w-full bg-parchment border-2 border-gold rounded-2xl p-5 sm:p-8 shadow-2xl text-ink max-h-[88vh] overflow-y-auto">
+  <!-- ==================== MODAL 1: CHRONICLE DETAIL MODAL ==================== -->
+  <div id="chronicle-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="relative max-w-xl w-full bg-parchment border-2 border-gold rounded-2xl p-6 sm:p-8 shadow-2xl text-ink">
       <button onclick="closeChronicleModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-plum/10 hover:bg-vermilion text-plum-dark hover:text-white flex items-center justify-center font-bold cursor-pointer">✕</button>
       <div id="chronicle-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: SACRED STATUE LIGHTBOX MODAL ==================== -->
+  <div id="sacred-lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4">
+    <div class="relative max-w-3xl w-full bg-[#240B1B] border-2 border-[#D4AF37] rounded-2xl p-4 sm:p-6 shadow-2xl text-parchment">
+      <button onclick="closeSacredLightbox()" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-plum-dark/90 hover:bg-vermilion text-gold-light hover:text-white border border-gold/50 flex items-center justify-center font-bold cursor-pointer">✕</button>
+
+      <div class="relative flex items-center justify-center bg-[#180511] rounded-xl border border-gold/40 overflow-hidden min-h-[300px] sm:min-h-[420px]">
+        <button onclick="stepSacredLightbox(-1)" aria-label="上一張聖像" class="absolute left-2 sm:left-3 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-plum-dark/85 hover:bg-plum text-gold-light border border-gold/50 flex items-center justify-center font-bold shadow-lg cursor-pointer">‹</button>
+        <img id="lightbox-img" src="" alt="殿堂聖像放大預覽" class="max-h-[65vh] w-auto object-contain mx-auto" onerror="handleSacredImgError(this)" />
+        <button onclick="stepSacredLightbox(1)" aria-label="下一張聖像" class="absolute right-2 sm:right-3 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-plum-dark/85 hover:bg-plum text-gold-light border border-gold/50 flex items-center justify-center font-bold shadow-lg cursor-pointer">›</button>
+      </div>
+
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h4 id="lightbox-title" class="font-serif-tc text-lg sm:text-xl font-bold text-gold-light"></h4>
+          <p id="lightbox-desc" class="text-xs sm:text-sm text-parchment/85 mt-1"></p>
+        </div>
+        <span id="lightbox-counter" class="text-xs font-mono px-2.5 py-1 rounded bg-plum-dark border border-gold/40 text-gold-light self-start sm:self-center shrink-0"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: UPLOAD CUSTOM SACRED PHOTO MODAL ==================== -->
+  <div id="upload-sacred-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="relative max-w-lg w-full bg-parchment border-2 border-gold rounded-2xl p-5 sm:p-7 shadow-2xl text-ink max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeUploadSacredModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-plum/10 hover:bg-vermilion text-plum-dark hover:text-white flex items-center justify-center font-bold cursor-pointer">✕</button>
+
+      <div class="mb-4 pr-8">
+        <span class="px-2.5 py-0.5 rounded bg-plum text-gold-light text-xs font-bold">殿堂影像管理</span>
+        <h3 class="font-serif-tc text-xl font-bold text-plum-dark mt-1.5">加入自有聖像照片</h3>
+        <p class="text-xs text-ink-muted mt-1">選擇手機或電腦中的聖像照片，可即時設為首頁神龕主圖或展示於宮廟沿革巡禮</p>
+      </div>
+
+      <form id="upload-sacred-form" onsubmit="handleCustomSacredUpload(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-ink mb-1.5">1. 選擇聖像照片檔案（支援 JPG / PNG / WebP）<span class="text-vermilion">*</span></label>
+          <label for="custom-sacred-file" class="flex flex-col items-center justify-center w-full h-44 rounded-2xl border-2 border-dashed border-gold bg-white hover:bg-parchment-dark/40 transition cursor-pointer overflow-hidden relative">
+            <img id="custom-sacred-preview" src="" alt="聖像預覽" class="hidden w-full h-full object-contain bg-[#2A0E24]" />
+            <div id="custom-sacred-placeholder" class="text-center px-4 py-6">
+              <span class="text-3xl block mb-1">📷</span>
+              <span class="text-sm font-bold text-plum block">點擊選擇或拍攝聖像照片</span>
+              <span class="text-[11px] text-ink-muted block mt-1">系統將自動優化畫質以確保法相清晰莊嚴</span>
+            </div>
+            <input id="custom-sacred-file" type="file" accept="image/*" required onchange="previewCustomSacredFile(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1">2. 聖像名稱（完整標題）<span class="text-vermilion">*</span></label>
+            <input type="text" id="custom-sacred-title" required placeholder="例如：鎮殿千手觀音菩薩聖像" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1">3. 縮圖標籤（6字內）</label>
+            <input type="text" id="custom-sacred-short" maxlength="8" placeholder="例如：鎮殿聖像" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink mb-1">4. 構圖對齊重心（避免裁切聖像頭部）</label>
+          <select id="custom-sacred-pos" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum">
+            <option value="center top">偏上方對齊（推薦：適合立姿／坐姿聖像）</option>
+            <option value="center center">置中對齊（適合匾額／全景殿堂）</option>
+            <option value="center 20%">中上方對齊（適合含高背光聖像）</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink mb-1">5. 聖像簡介與敬拜說明</label>
+          <textarea id="custom-sacred-desc" rows="2" placeholder="例如：信眾敬獻攝影，恭祝千手千眼觀世音菩薩聖壽無疆..." class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum"></textarea>
+        </div>
+
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-parchment-border">
+          <input type="checkbox" id="custom-sacred-set-hero" checked class="w-4 h-4 accent-plum rounded cursor-pointer shrink-0" />
+          <label for="custom-sacred-set-hero" class="text-xs font-bold text-plum-dark cursor-pointer">
+            上傳後立即設為首頁神龕主視覺聖像
+          </label>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-plum to-plum-dark text-gold-light font-bold text-sm shadow-lg hover:brightness-110 transition cursor-pointer">
+          確認加入並儲存至本機
+        </button>
+
+        <div class="pt-3 border-t border-parchment-border text-center">
+          <p class="text-[11px] text-ink-muted mb-2">若要讓所有手機／電腦打開 GitHub 網址都能永久看到已新增的自有照片，請點擊下方按鈕下載新版網頁並覆蓋上傳至 GitHub：</p>
+          <button type="button" onclick="exportHtmlWithEmbeddedPhotos()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-parchment-dark text-plum-dark border border-gold font-bold text-xs shadow-sm transition cursor-pointer">
+            ⬇ 下載已包含新照片的完整 index.html（供上傳 GitHub 永久存檔）
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: ADD CUSTOM FESTIVAL MODAL ==================== -->
+  <div id="add-festival-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="relative max-w-lg w-full bg-parchment border-2 border-gold rounded-2xl p-5 sm:p-7 shadow-2xl text-ink max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeAddFestivalModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-plum/10 hover:bg-vermilion text-plum-dark hover:text-white flex items-center justify-center font-bold cursor-pointer">✕</button>
+
+      <div class="mb-4 pr-8">
+        <span class="px-2.5 py-0.5 rounded bg-vermilion text-white text-xs font-bold">神明慶典管理</span>
+        <h3 class="font-serif-tc text-xl font-bold text-plum-dark mt-1.5">新增神明慶典 / 聖誕日程</h3>
+        <p class="text-xs text-ink-muted mt-1">可自訂新增各神明聖誕、宮慶或法會日期，新增後將同步加入祝壽登記選單</p>
+      </div>
+
+      <form id="add-festival-form" onsubmit="handleAddCustomFestival(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-ink mb-1">1. 所屬慶典類別 / 尊神聖號 <span class="text-vermilion">*</span></label>
+          <select id="new-fest-group" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum">
+            <option value="宮慶">宮慶</option>
+            <option value="觀世音菩薩">觀世音菩薩</option>
+            <option value="瑤池金母娘娘">瑤池金母娘娘</option>
+            <option value="地母娘娘">地母娘娘</option>
+            <option value="驪山老母娘娘">驪山老母娘娘</option>
+            <option value="九天玄女娘娘">九天玄女娘娘</option>
+            <option value="天上聖母娘娘">天上聖母娘娘</option>
+            <option value="天官武財神">天官武財神</option>
+            <option value="中壇元帥">中壇元帥</option>
+            <option value="關聖帝君">關聖帝君</option>
+            <option value="蓮花太子">蓮花太子</option>
+            <option value="斗母星君">斗母星君</option>
+            <option value="虎爺將軍">虎爺將軍</option>
+            <option value="其他尊神法會">其他尊神法會</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink mb-1">2. 慶典完整名稱 <span class="text-vermilion">*</span></label>
+          <input type="text" id="new-fest-deity" required placeholder="例如：福德正神聖誕千秋" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1">3. 農曆聖誕日期 <span class="text-vermilion">*</span></label>
+            <input type="text" id="new-fest-lunar" required placeholder="例如：農曆二月初二日" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1">4. 國曆參考時節（選填）</label>
+            <input type="text" id="new-fest-solar" placeholder="例如：國曆約3月上旬" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink mb-1">5. 慶典科儀與祝壽供品說明</label>
+          <textarea id="new-fest-highlight" rows="2" placeholder="例如：敬備鮮花素果、壽桃香塔祝壽，祈求闔家平安、財源廣進..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-plum to-plum-dark text-gold-light font-bold text-sm shadow-lg hover:brightness-110 transition cursor-pointer">
+          確認新增神明慶典
+        </button>
+      </form>
     </div>
   </div>
 
@@ -1048,171 +1219,91 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: SACRED STATUE LIGHTBOX MODAL ==================== -->
-  <div id="sacred-lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-    <div class="relative max-w-3xl w-full bg-gradient-to-b from-[#2A0E24] to-[#1D0715] border-2 border-[#D4AF37] rounded-2xl p-4 sm:p-6 shadow-2xl text-parchment">
-      <button onclick="closeSacredLightbox()" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-plum-dark/90 border border-gold/60 hover:bg-vermilion text-gold-light hover:text-white flex items-center justify-center font-bold cursor-pointer">✕</button>
-
-      <div class="flex items-center justify-between gap-2 mb-3 pr-10">
-        <span class="px-2.5 py-0.5 rounded bg-vermilion text-white text-xs font-bold">樹林慈雲宮・聖像瞻仰</span>
-        <span id="lightbox-counter" class="text-xs text-gold-light/80 font-mono">1 / 4</span>
-      </div>
-
-      <div class="relative rounded-xl overflow-hidden border border-[#D4AF37]/60 bg-black/40 flex items-center justify-center max-h-[65vh]">
-        <img id="lightbox-img" src="" alt="" class="max-h-[63vh] w-auto object-contain mx-auto" onerror="handleSacredImgError(this)" />
-
-        <button onclick="stepSacredLightbox(-1)" aria-label="上一張" class="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-plum-dark/85 border border-gold/60 text-gold-light hover:bg-plum flex items-center justify-center text-lg font-bold shadow-lg cursor-pointer">‹</button>
-        <button onclick="stepSacredLightbox(1)" aria-label="下一張" class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-plum-dark/85 border border-gold/60 text-gold-light hover:bg-plum flex items-center justify-center text-lg font-bold shadow-lg cursor-pointer">›</button>
-      </div>
-
-      <div class="mt-4 text-center space-y-1">
-        <h4 id="lightbox-title" class="font-serif-tc text-lg sm:text-xl font-bold text-gold-light tracking-wider"></h4>
-        <p id="lightbox-desc" class="text-xs sm:text-sm text-parchment/80"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 5: UPLOAD CUSTOM SACRED PHOTO MODAL ==================== -->
-  <div id="upload-sacred-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="relative max-w-lg w-full bg-parchment border-2 border-gold rounded-2xl p-5 sm:p-7 shadow-2xl text-ink max-h-[90vh] overflow-y-auto">
-      <button type="button" onclick="closeUploadSacredModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-plum/10 hover:bg-vermilion text-plum-dark hover:text-white flex items-center justify-center font-bold cursor-pointer">✕</button>
+  <!-- ==================== MODAL 7: GOOGLE DRIVE STATISTICS & SYNC MODAL ==================== -->
+  <div id="drive-stats-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="relative max-w-4xl w-full bg-parchment border-2 border-gold rounded-2xl p-5 sm:p-7 shadow-2xl text-ink max-h-[90vh] flex flex-col">
+      <button type="button" onclick="closeDriveStatsModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-plum/10 hover:bg-vermilion text-plum-dark hover:text-white flex items-center justify-center font-bold cursor-pointer">✕</button>
 
       <div class="mb-4 pr-10">
-        <span class="inline-block px-2.5 py-0.5 rounded bg-plum text-gold-light text-xs font-bold mb-1">殿堂聖像管理</span>
-        <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-plum-dark">加入自有聖像照片</h3>
-        <p class="text-xs text-ink-muted mt-1">可從手機或電腦選擇聖像照片，自動壓縮優化並同步更新至「主頁主圖」與「殿堂聖像巡禮」</p>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="px-2.5 py-0.5 rounded bg-emerald-700 text-white text-xs font-bold">Google Drive 雲端統計聯動</span>
+          <span id="drive-sync-status-badge" class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">尚未綁定自動寫入網址（支援一鍵匯出試算表）</span>
+        </div>
+        <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-plum-dark">神明慶典祝壽供品・Google Drive 統計總表</h3>
+        <p class="text-xs text-ink-muted mt-1">即時彙整「祝壽水果、鮮花、香塔、供品」數量與金額，支援直接同步至 Google 雲端硬碟試算表或匯出 CSV</p>
       </div>
 
-      <form id="upload-sacred-form" onsubmit="handleCustomSacredUpload(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-ink mb-1.5">選擇聖像照片檔案 <span class="text-vermilion">*</span></label>
-          <label for="custom-sacred-file" class="flex flex-col items-center justify-center w-full h-44 rounded-2xl border-2 border-dashed border-gold bg-white hover:bg-plum/5 transition cursor-pointer overflow-hidden relative group">
-            <img id="custom-sacred-preview" src="" alt="預覽圖片" class="hidden w-full h-full object-contain bg-[#2A0E24]" />
-            <div id="custom-sacred-placeholder" class="flex flex-col items-center justify-center text-center p-4">
-              <span class="text-3xl mb-1.5">🪷</span>
-              <span class="font-serif-tc font-bold text-sm text-plum-dark">點擊此處選擇照片（支援 JPG / PNG / WebP）</span>
-              <span class="text-[11px] text-ink-muted mt-1">系統將自動適配神龕比例與手機瀏覽效能</span>
+      <div class="overflow-y-auto pr-1 space-y-5 flex-1">
+        <!-- Summary KPIs -->
+        <div id="drive-kpi-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+        <!-- Category Breakdown Table -->
+        <div class="bg-white rounded-2xl p-4 border border-parchment-border">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="font-serif-tc font-bold text-base text-plum-dark">各類祝壽供品統計明細表</h4>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportRegistrationsCSV()" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow cursor-pointer">
+                ⬇ 下載 Google 試算表 CSV 檔
+              </button>
+              <button type="button" onclick="copySheetTsvToClipboard()" class="px-3 py-1.5 rounded-lg bg-plum hover:bg-plum-dark text-gold-light text-xs font-bold shadow cursor-pointer">
+                📋 複製表格（可直接貼上 Google 試算表）
+              </button>
             </div>
-          </label>
-          <input type="file" id="custom-sacred-file" accept="image/*" required onchange="previewCustomSacredFile(event)" class="hidden" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-ink mb-1">聖像名稱（顯示於主頁神龕與標題）<span class="text-vermilion">*</span></label>
-          <input type="text" id="custom-sacred-title" required placeholder="例如：鎮殿千手千眼觀世音菩薩聖像" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-ink mb-1">縮圖簡稱（4～6字內，方便切換按鈕顯示）</label>
-          <input type="text" id="custom-sacred-short" maxlength="8" placeholder="例如：鎮殿觀音像" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-ink mb-1">構圖對齊重心（避免裁切到法相頭部）</label>
-          <select id="custom-sacred-pos" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum">
-            <option value="center top">偏上對齊（適合站姿聖像，完整保留頭部與背光）</option>
-            <option value="center 22%">中上對齊（適合殿堂神龕全景）</option>
-            <option value="center center">正中對齊（適合橫幅或特寫照片）</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-ink mb-1">聖像介紹 / 敬拜說明</label>
-          <textarea id="custom-sacred-desc" rows="2" placeholder="輸入聖像法相特色或供奉說明..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum"></textarea>
-        </div>
-
-        <div class="flex items-center gap-2 p-2.5 rounded-xl bg-plum/5 border border-plum/20">
-          <input type="checkbox" id="custom-sacred-set-hero" checked class="w-4 h-4 accent-plum rounded cursor-pointer" />
-          <label for="custom-sacred-set-hero" class="text-xs font-bold text-plum-dark cursor-pointer">
-            上傳後立即設為首頁神龕主圖
-          </label>
-        </div>
-
-        <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-900 leading-relaxed">
-          <strong>💡 永久發佈提示：</strong>加入照片後，可點擊下方「下載已含新照片的網頁檔」，再覆蓋上傳至 GitHub 的 <code>index.html</code>，即可讓所有信眾永久看到新照片！
-        </div>
-
-        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
-          <button type="button" onclick="closeUploadSacredModal()" class="px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-ink text-xs sm:text-sm font-medium hover:bg-parchment-dark cursor-pointer">
-            取消
-          </button>
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-plum to-plum-dark text-gold-light text-xs sm:text-sm font-bold shadow-lg hover:brightness-110 transition cursor-pointer">
-            確認加入並儲存
-          </button>
-        </div>
-      </form>
-
-      <div class="mt-4 pt-3 border-t border-parchment-border flex items-center justify-between gap-2">
-        <span class="text-[11px] text-ink-muted">想將目前所有新照片永久寫入網站？</span>
-        <button type="button" onclick="exportHtmlWithEmbeddedPhotos()" class="px-3 py-1.5 rounded-lg bg-vermilion text-white text-xs font-bold shadow hover:brightness-110 transition cursor-pointer shrink-0">
-          ⬇ 下載含新照片的 index.html
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 6: ADD CUSTOM DEITY FESTIVAL MODAL ==================== -->
-  <div id="add-festival-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="relative max-w-lg w-full bg-parchment border-2 border-gold rounded-2xl p-5 sm:p-7 shadow-2xl text-ink max-h-[90vh] overflow-y-auto">
-      <button type="button" onclick="closeAddFestivalModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-plum/10 hover:bg-vermilion text-plum-dark hover:text-white flex items-center justify-center font-bold cursor-pointer">✕</button>
-
-      <div class="mb-4 pr-10">
-        <span class="inline-block px-2.5 py-0.5 rounded bg-vermilion text-white text-xs font-bold mb-1">神明慶典管理</span>
-        <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-plum-dark">新增神明慶典 / 聖誕日程</h3>
-        <p class="text-xs text-ink-muted mt-1">可新增自訂神明聖誕或本宮法會慶典，新增後將同步顯示於慶典列表與祝壽選單中</p>
-      </div>
-
-      <form id="add-festival-form" onsubmit="handleAddCustomFestival(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-ink mb-1">慶典類別 / 尊神聖號 <span class="text-vermilion">*</span></label>
-          <select id="new-fest-group" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum">
-            <option value="宮慶">宮慶</option>
-            <option value="觀世音菩薩">觀世音菩薩</option>
-            <option value="瑤池金母娘娘">瑤池金母娘娘</option>
-            <option value="地母娘娘">地母娘娘</option>
-            <option value="驪山老母娘娘">驪山老母娘娘</option>
-            <option value="九天玄女娘娘">九天玄女娘娘</option>
-            <option value="天上聖母娘娘">天上聖母娘娘</option>
-            <option value="天官武財神">天官武財神</option>
-            <option value="中壇元帥">中壇元帥</option>
-            <option value="關聖帝君">關聖帝君</option>
-            <option value="蓮花太子">蓮花太子</option>
-            <option value="斗母星君">斗母星君</option>
-            <option value="虎爺將軍">虎爺將軍</option>
-            <option value="其他尊神法會">其他尊神法會</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-ink mb-1">慶典標題名稱 <span class="text-vermilion">*</span></label>
-          <input type="text" id="new-fest-deity" required placeholder="例如：濟公活佛聖誕千秋 / 藥師佛聖誕法會" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-ink mb-1">農曆聖誕日期 <span class="text-vermilion">*</span></label>
-            <input type="text" id="new-fest-lunar" required placeholder="例如：農曆二月初二日" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum" />
           </div>
-          <div>
-            <label class="block text-xs font-bold text-ink mb-1">國曆參考時節（選填）</label>
-            <input type="text" id="new-fest-solar" placeholder="例如：國曆約3月上旬" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum" />
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-plum-dark text-gold-light">
+                  <th class="py-2.5 px-3 rounded-tl-lg">登記類別 / 供品項目</th>
+                  <th class="py-2.5 px-3 text-center">累計筆數 / 份數</th>
+                  <th class="py-2.5 px-3 text-right rounded-tr-lg">功德金額小計</th>
+                </tr>
+              </thead>
+              <tbody id="drive-stats-tbody" class="divide-y divide-parchment-border"></tbody>
+            </table>
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-ink mb-1">慶典內容與敬拜說明</label>
-          <textarea id="new-fest-highlight" rows="2" placeholder="輸入法會儀軌、祝壽供品特色或祈福說明..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-parchment-border text-sm focus:outline-none focus:border-plum"></textarea>
+        <!-- Google Drive / Google Sheets Auto-Sync Configuration -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-600/40 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-serif-tc font-bold text-base text-emerald-900 flex items-center gap-1.5">
+              <span>🔗 連結您的 Google Drive 試算表（自動即時寫入設定）</span>
+            </h4>
+            <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-700 underline hover:text-emerald-900">
+              開啟我的 Google 雲端硬碟 ↗
+            </a>
+          </div>
+          <p class="text-xs text-ink-muted leading-relaxed">
+            若希望信眾每次送出「祝壽供品登記」時，資料自動即時新增一列到您 Google Drive 的試算表中，請貼上您的 <strong>Google Apps Script 網頁應用程式網址</strong>（或先使用上方「下載 CSV / 複製貼上」直接匯入 Google 試算表）：
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="drive-webhook-input" placeholder="貼上 https://script.google.com/macros/s/.../exec 網址" class="flex-1 px-3.5 py-2 rounded-xl border border-parchment-border text-xs sm:text-sm focus:outline-none focus:border-emerald-700" />
+            <button type="button" onclick="saveDriveWebhookUrl()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shrink-0 cursor-pointer">
+              儲存雲端連結
+            </button>
+            <button type="button" onclick="syncAllToGoogleDrive()" class="px-4 py-2 rounded-xl bg-gold text-plum-dark text-xs sm:text-sm font-bold shrink-0 hover:brightness-105 cursor-pointer">
+              立即同步全部紀錄
+            </button>
+          </div>
+          <details class="text-xs text-ink-muted bg-parchment/70 p-3 rounded-xl border border-parchment-border">
+            <summary class="font-bold text-plum cursor-pointer">點此檢視：5 秒建立 Google Drive 試算表接收腳本（Apps Script 程式碼）</summary>
+            <div class="mt-2 space-y-2">
+              <p>1. 在您的 Google 雲端硬碟建立一份新的「Google 試算表」，點選上方選單 <strong>擴充功能 → Apps Script</strong>。</p>
+              <p>2. 貼上以下程式碼並點選 <strong>部署 → 新增部署 → 類型選「網頁應用程式」→ 誰可以存取選「所有人」</strong>，複製產生的網址貼回上方欄位即可：</p>
+              <pre class="p-2.5 rounded-lg bg-plum-dark text-gold-light overflow-x-auto text-[11px] leading-relaxed select-all">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["憑證編號", "登記類別", "恭祝聖神", "功德主芳名", "聯絡電話", "居住地址", "供品明細", "功德金額", "祈願疏文", "登記時間"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([data.id, data.type, data.deity || "", data.donor, data.phone || "", data.address || "", data.itemsSummary, data.amount, data.wish, data.timestamp]);
+  return ContentService.createTextOutput(JSON.stringify({status: "ok"})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            </div>
+          </details>
         </div>
-
-        <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button type="button" onclick="closeAddFestivalModal()" class="px-4 py-2.5 rounded-xl bg-white border border-parchment-border text-ink text-sm font-medium hover:bg-parchment-dark cursor-pointer">
-            取消
-          </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-plum to-plum-dark text-gold-light text-sm font-bold shadow-lg hover:brightness-110 transition cursor-pointer">
-            確認新增慶典
-          </button>
-        </div>
-      </form>
+      </div>
     </div>
   </div>
 
@@ -1444,22 +1535,6 @@
       selectHeroSacredPhoto(currentHeroPhotoIndex);
       renderHeritageShrineGallery();
       showToast('已移除該張自訂聖像照片');
-    }
-
-    function handleSacredImgError(imgEl) {
-      if (imgEl.dataset.fallbackApplied) return;
-      imgEl.dataset.fallbackApplied = 'true';
-      const svgFallback = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="100%" height="100%">
-          <rect width="300" height="360" fill="#2A0E24"/>
-          <circle cx="150" cy="145" r="95" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <circle cx="150" cy="145" r="72" fill="#D4AF37" fill-opacity="0.15" stroke="#E5C168" stroke-width="1.2"/>
-          <circle cx="150" cy="108" r="18" fill="#E5C168"/>
-          <path d="M115 245 L128 135 C135 126, 165 126, 172 135 L185 245 Z" fill="#D4AF37"/>
-          <path d="M95 260 Q150 238 205 260 Q185 282 150 282 Q115 282 95 260 Z" fill="#E5C168"/>
-          <text x="150" y="325" text-anchor="middle" fill="#E5C168" font-family="serif" font-size="15" font-weight="bold">千手千眼觀世音菩薩</text>
-        </svg>`;
-      imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgFallback);
     }
 
     function renderHeroSacredGallery() {
@@ -2589,53 +2664,55 @@
         saveRegistrations();
         renderHonorRoll();
         openReceiptModal(record);
-        showToast('登記成功！已為您開立電子祈福憑證並登錄芳名錄');
+        pushRecordToGoogleDrive(record);
+        showToast('登記成功！已開立憑證、登錄芳名錄並更新統計總表');
       }
     }
 
-    function openReceiptModal(rec) {
+    function openReceiptModal(record) {
       const body = document.getElementById('receipt-body');
       body.innerHTML = `
-        <div class="flex justify-between border-b border-parchment-border pb-2">
+        <div class="flex justify-between py-1.5 border-b border-parchment-border">
           <span class="text-ink-muted">憑證編號</span>
-          <span class="font-mono font-bold text-plum">${rec.id}</span>
+          <span class="font-mono font-bold text-plum">${record.id}</span>
         </div>
-        <div class="flex justify-between border-b border-parchment-border pb-2">
+        <div class="flex justify-between py-1.5 border-b border-parchment-border">
           <span class="text-ink-muted">登記類別</span>
-          <span class="font-bold text-vermilion">${rec.type}</span>
+          <span class="font-bold text-plum-dark">${record.type}</span>
         </div>
-        ${rec.deity ? `
-        <div class="flex justify-between border-b border-parchment-border pb-2">
-          <span class="text-ink-muted">恭祝聖神 / 法會</span>
-          <span class="font-serif-tc font-bold text-ink">${rec.deity}</span>
+        ${record.deity ? `
+        <div class="flex justify-between py-1.5 border-b border-parchment-border">
+          <span class="text-ink-muted">恭祝聖神</span>
+          <span class="font-bold text-ink">${record.deity}</span>
         </div>` : ''}
-        <div class="flex justify-between border-b border-parchment-border pb-2">
+        <div class="flex justify-between py-1.5 border-b border-parchment-border">
           <span class="text-ink-muted">功德主芳名</span>
-          <span class="font-serif-tc font-bold text-lg text-plum-dark">${rec.donor}</span>
+          <span class="font-serif-tc font-bold text-base text-vermilion">${record.donor}</span>
         </div>
-        ${rec.birth ? `
-        <div class="flex justify-between border-b border-parchment-border pb-2">
+        ${record.birth ? `
+        <div class="flex justify-between py-1.5 border-b border-parchment-border">
           <span class="text-ink-muted">斗主生辰</span>
-          <span class="text-ink">${rec.birth}</span>
+          <span class="font-medium text-ink">${record.birth}</span>
         </div>` : ''}
-        <div class="border-b border-parchment-border pb-2">
-          <span class="text-ink-muted block mb-1">登記供品 / 項目明細</span>
-          <p class="font-medium text-ink bg-white/80 p-2.5 rounded-lg border border-parchment-border">${rec.itemsSummary}</p>
+        <div class="py-1.5 border-b border-parchment-border">
+          <span class="text-ink-muted block mb-1">供品 / 登記項目明細</span>
+          <span class="font-medium text-ink block bg-white p-2 rounded-lg border border-parchment-border">${record.itemsSummary}</span>
         </div>
-        <div class="flex justify-between items-center border-b border-parchment-border pb-2">
-          <span class="text-ink-muted">隨喜功德總金額</span>
-          <span class="font-serif-tc text-xl font-black text-vermilion">NT$ ${rec.amount.toLocaleString()}</span>
+        <div class="flex justify-between py-1.5 border-b border-parchment-border">
+          <span class="text-ink-muted">隨喜功德金</span>
+          <span class="font-serif-tc font-bold text-lg text-vermilion">NT$ ${record.amount.toLocaleString()}</span>
         </div>
-        <div>
+        <div class="py-1.5">
           <span class="text-ink-muted block mb-1">祈願疏文</span>
-          <p class="text-xs text-ink bg-white/80 p-2.5 rounded-lg border border-parchment-border">${rec.wish || '祈求闔家平安吉祥'}</p>
+          <span class="text-xs text-ink block bg-white p-2 rounded-lg border border-parchment-border">${record.wish || '祈求闔家平安吉祥'}</span>
         </div>
-        <div class="text-right text-[11px] text-ink-muted pt-1">
-          登錄時間：${rec.timestamp}
+        <div class="pt-2 flex items-center justify-between text-[11px] text-ink-muted">
+          <span>登錄時間：${record.timestamp}</span>
+          <span class="px-2 py-0.5 border border-vermilion text-vermilion font-serif-tc font-bold rounded">樹林慈雲宮敬誌</span>
         </div>
       `;
 
-      lastReceiptText = `【樹林慈雲宮 線上祈福功德憑證】\n憑證編號：${rec.id}\n登記類別：${rec.type}\n功德主芳名：${rec.donor}\n登記明細：${rec.itemsSummary}\n功德金額：NT$ ${rec.amount.toLocaleString()}\n祈願內容：${rec.wish}\n登錄時間：${rec.timestamp}\n主祀：千手千眼觀世音菩薩（民國93年農曆3月19日創立）`;
+      lastReceiptText = `【樹林慈雲宮 CIH YUN TEMPLE 線上祈福功德憑證】\n憑證編號：${record.id}\n登記類別：${record.type}\n功德主芳名：${record.donor}\n登記明細：${record.itemsSummary}\n功德金額：NT$ ${record.amount.toLocaleString()}\n祈願疏文：${record.wish}\n登錄時間：${record.timestamp}`;
 
       const modal = document.getElementById('receipt-modal');
       modal.classList.remove('hidden');
@@ -2649,20 +2726,49 @@
     }
 
     function copyReceiptText() {
-      const tempArea = document.createElement('textarea');
-      tempArea.value = lastReceiptText;
-      document.body.appendChild(tempArea);
-      tempArea.select();
+      const temp = document.createElement('textarea');
+      temp.value = lastReceiptText;
+      document.body.appendChild(temp);
+      temp.select();
       try {
         document.execCommand('copy');
-        showToast('已複製電子祈福憑證內容至剪貼簿');
-      } catch (err) {
-        showToast('複製失敗，請手動截圖保存憑證');
+        showToast('已複製祈福憑證文字，可貼上至 LINE 保存');
+      } catch (e) {
+        showToast('請使用列印或截圖保存憑證');
       }
-      document.body.removeChild(tempArea);
+      document.body.removeChild(temp);
     }
 
     // -------------------- 7. HONOR ROLL & LOOKUP MODAL --------------------
+    let pendingDeleteId = null;
+
+    function requestDeleteRegistration(event, regId) {
+      if (event) event.stopPropagation();
+      if (pendingDeleteId === regId) {
+        registrations = registrations.filter(r => r.id !== regId);
+        pendingDeleteId = null;
+        saveRegistrations();
+        renderHonorRoll();
+        renderLookupModalList();
+        if (!document.getElementById('drive-stats-modal').classList.contains('hidden')) {
+          renderDriveStatsContent();
+        }
+        showToast('已從功德芳名錄與統計表中刪除此筆紀錄');
+      } else {
+        pendingDeleteId = regId;
+        renderHonorRoll();
+        renderLookupModalList();
+        showToast('請再點一次「確認刪除」以移除此筆芳名紀錄');
+        setTimeout(() => {
+          if (pendingDeleteId === regId) {
+            pendingDeleteId = null;
+            renderHonorRoll();
+            renderLookupModalList();
+          }
+        }, 4000);
+      }
+    }
+
     function renderHonorRoll() {
       const grid = document.getElementById('honor-roll-grid');
       if (!grid) return;
@@ -2670,20 +2776,35 @@
         ? registrations
         : registrations.filter(r => r.type === currentHonorFilter);
 
-      grid.innerHTML = filtered.slice(0, 12).map(item => `
-        <div class="rounded-2xl bg-gradient-to-b from-[#9E241D] to-[#781813] text-parchment p-4 border-2 border-gold shadow-lg relative overflow-hidden">
-          <div class="flex items-center justify-between text-[11px] text-gold-light border-b border-gold/30 pb-2 mb-2.5">
-            <span class="px-2 py-0.5 rounded bg-plum-dark/80 border border-gold/40">${item.type}</span>
-            <span>${item.timestamp}</span>
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-ink-muted bg-white rounded-2xl border border-parchment-border">目前此分類尚無功德芳名紀錄</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.slice(0, 12).map(item => {
+        const isConfirming = pendingDeleteId === item.id;
+        return `
+        <div class="rounded-2xl bg-gradient-to-b from-[#9E241D] to-[#781813] text-parchment p-4 border-2 border-gold shadow-lg relative overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1.5 text-[11px] text-gold-light border-b border-gold/30 pb-2 mb-2.5">
+              <span class="px-2 py-0.5 rounded bg-plum-dark/80 border border-gold/40 truncate">${item.type}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="hidden sm:inline">${item.timestamp}</span>
+                <button type="button" onclick="requestDeleteRegistration(event, '${item.id}')" title="刪除此筆功德芳名" class="px-2 py-0.5 rounded text-[11px] font-bold transition cursor-pointer ${isConfirming ? 'bg-amber-400 text-plum-dark animate-pulse' : 'bg-black/35 hover:bg-black/65 text-gold-light border border-gold/40'}">
+                  ${isConfirming ? '確認刪除？' : '🗑 刪除'}
+                </button>
+              </div>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <h4 class="font-serif-tc text-lg font-bold text-gold-light tracking-wider">${item.donor}</h4>
+              <span class="font-serif-tc text-sm font-bold text-white shrink-0">NT$ ${item.amount.toLocaleString()}</span>
+            </div>
+            <p class="text-xs text-parchment/90 mt-2 line-clamp-2 leading-relaxed">${item.itemsSummary}</p>
           </div>
-          <div class="flex items-baseline justify-between gap-2">
-            <h4 class="font-serif-tc text-lg font-bold text-gold-light tracking-wider">${item.donor}</h4>
-            <span class="font-serif-tc text-sm font-bold text-white">NT$ ${item.amount.toLocaleString()}</span>
-          </div>
-          <p class="text-xs text-parchment/90 mt-2 line-clamp-2 leading-relaxed">${item.itemsSummary}</p>
           <p class="text-[11px] text-gold-light/80 mt-2 italic truncate">「${item.wish}」</p>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function filterHonorRoll(type) {
@@ -2713,21 +2834,23 @@
 
     function renderLookupModalList() {
       const container = document.getElementById('lookup-list-container');
-      const kw = (document.getElementById('lookup-search-input')?.value || '').trim().toLowerCase();
+      const query = (document.getElementById('lookup-search-input')?.value || '').trim().toLowerCase();
       const matched = registrations.filter(r =>
-        !kw ||
-        r.donor.toLowerCase().includes(kw) ||
-        r.id.toLowerCase().includes(kw) ||
-        r.type.toLowerCase().includes(kw) ||
-        r.itemsSummary.toLowerCase().includes(kw)
+        !query ||
+        r.donor.toLowerCase().includes(query) ||
+        r.id.toLowerCase().includes(query) ||
+        r.type.toLowerCase().includes(query) ||
+        r.itemsSummary.toLowerCase().includes(query)
       );
 
       if (matched.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 text-sm text-ink-muted">查無相符的登記紀錄</div>`;
+        container.innerHTML = `<div class="text-center py-8 text-sm text-ink-muted">查無相符的功德芳名或憑證紀錄</div>`;
         return;
       }
 
-      container.innerHTML = matched.map(r => `
+      container.innerHTML = matched.map(r => {
+        const isConfirming = pendingDeleteId === r.id;
+        return `
         <div class="p-4 rounded-xl bg-white border border-parchment-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div class="flex flex-wrap items-center gap-2">
@@ -2738,11 +2861,221 @@
             <h4 class="font-serif-tc font-bold text-base text-plum-dark mt-1">${r.donor} <span class="text-sm font-normal text-vermilion ml-2">NT$ ${r.amount.toLocaleString()}</span></h4>
             <p class="text-xs text-ink-muted mt-1">${r.itemsSummary}</p>
           </div>
-          <button onclick='openReceiptModal(${JSON.stringify(r).replace(/'/g, "&apos;")})' class="self-start sm:self-center px-3.5 py-2 rounded-lg bg-parchment hover:bg-gold/30 text-plum-dark text-xs font-bold border border-parchment-border shrink-0 cursor-pointer">
-            檢視憑證
-          </button>
+          <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+            <button type="button" onclick='openReceiptModal(${JSON.stringify(r).replace(/'/g, "&apos;")})' class="px-3.5 py-2 rounded-lg bg-parchment hover:bg-gold/30 text-plum-dark text-xs font-bold border border-parchment-border cursor-pointer">
+              檢視憑證
+            </button>
+            <button type="button" onclick="requestDeleteRegistration(event, '${r.id}')" class="px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${isConfirming ? 'bg-vermilion text-white animate-pulse' : 'bg-red-50 hover:bg-vermilion hover:text-white text-vermilion border border-vermilion/30'}">
+              ${isConfirming ? '確認刪除？' : '🗑 刪除'}
+            </button>
+          </div>
         </div>
+      `;
+      }).join('');
+    }
+
+    // -------------------- 7.5 GOOGLE DRIVE STATISTICS & SYNC --------------------
+    const DRIVE_WEBHOOK_STORAGE_KEY = 'cihyun_google_drive_webhook_v1';
+
+    function getDriveWebhookUrl() {
+      try {
+        return localStorage.getItem(DRIVE_WEBHOOK_STORAGE_KEY) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function saveDriveWebhookUrl() {
+      const input = document.getElementById('drive-webhook-input');
+      const url = (input?.value || '').trim();
+      try {
+        localStorage.setItem(DRIVE_WEBHOOK_STORAGE_KEY, url);
+      } catch (e) {}
+      updateDriveSyncStatusBadge();
+      showToast(url ? '已儲存 Google Drive 試算表自動同步網址' : '已清除自動同步網址');
+    }
+
+    function updateDriveSyncStatusBadge() {
+      const badge = document.getElementById('drive-sync-status-badge');
+      const input = document.getElementById('drive-webhook-input');
+      const url = getDriveWebhookUrl();
+      if (input && !input.value) input.value = url;
+      if (!badge) return;
+      if (url) {
+        badge.className = 'px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold';
+        badge.textContent = '● 已連結 Google Drive 試算表（新登記將自動同步）';
+      } else {
+        badge.className = 'px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold';
+        badge.textContent = '支援一鍵下載試算表 CSV 或綁定 Apps Script 自動同步';
+      }
+    }
+
+    async function pushRecordToGoogleDrive(record) {
+      const url = getDriveWebhookUrl();
+      if (!url) return;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(record)
+        });
+      } catch (e) {}
+    }
+
+    async function syncAllToGoogleDrive() {
+      const url = getDriveWebhookUrl();
+      if (!url) {
+        showToast('請先貼上 Google Apps Script 網址並儲存，或直接點擊「下載 CSV」匯入 Google Drive');
+        return;
+      }
+      showToast(`正在同步 ${registrations.length} 筆統計資料至 Google Drive...`);
+      for (const rec of [...registrations].reverse()) {
+        await pushRecordToGoogleDrive(rec);
+      }
+      showToast(`已完成 ${registrations.length} 筆資料同步至 Google Drive 試算表！`);
+    }
+
+    function openDriveStatsModal() {
+      updateDriveSyncStatusBadge();
+      renderDriveStatsContent();
+      const modal = document.getElementById('drive-stats-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDriveStatsModal() {
+      const modal = document.getElementById('drive-stats-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderDriveStatsContent() {
+      const kpiContainer = document.getElementById('drive-kpi-cards');
+      const tbody = document.getElementById('drive-stats-tbody');
+      if (!kpiContainer || !tbody) return;
+
+      const totalCount = registrations.length;
+      const totalAmount = registrations.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      const offeringRecords = registrations.filter(r => r.type === '神明慶典祝壽' || r.type === '觀音聖誕祝壽');
+      const offeringAmount = offeringRecords.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+
+      kpiContainer.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-white border border-parchment-border">
+          <span class="text-[11px] text-ink-muted block">全部登記總筆數</span>
+          <span class="font-serif-tc text-xl sm:text-2xl font-black text-plum-dark">${totalCount} <span class="text-xs font-normal">筆</span></span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white border border-parchment-border">
+          <span class="text-[11px] text-ink-muted block">全部隨喜功德總額</span>
+          <span class="font-serif-tc text-xl sm:text-2xl font-black text-vermilion">NT$ ${totalAmount.toLocaleString()}</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white border border-emerald-600/30">
+          <span class="text-[11px] text-emerald-800 block">祝壽供品登記筆數</span>
+          <span class="font-serif-tc text-xl sm:text-2xl font-black text-emerald-700">${offeringRecords.length} <span class="text-xs font-normal">筆</span></span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white border border-emerald-600/30">
+          <span class="text-[11px] text-emerald-800 block">祝壽供品功德小計</span>
+          <span class="font-serif-tc text-xl sm:text-2xl font-black text-emerald-700">NT$ ${offeringAmount.toLocaleString()}</span>
+        </div>
+      `;
+
+      const typeMap = {};
+      const offeringKeywordStats = [
+        { label: '祝壽水果（五果盤 / 吉祥果籃 / 雙層果塔）', keywords: ['五果', '果籃', '果塔'], count: 0 },
+        { label: '祝壽鮮花（香水百合 / 清淨蓮花 / 蝴蝶蘭）', keywords: ['百合', '蓮花敬花', '蝴蝶蘭'], count: 0 },
+        { label: '祝壽香塔（盤香塔 / 蓮花淨香塔 / 大香塔）', keywords: ['香塔'], count: 0 },
+        { label: '祝壽供品（壽桃紅龜粿 / 發糕麵線 / 茶果宴）', keywords: ['壽桃', '發糕', '茶果', '素齋'], count: 0 }
+      ];
+
+      registrations.forEach(r => {
+        if (!typeMap[r.type]) typeMap[r.type] = { count: 0, amount: 0 };
+        typeMap[r.type].count += 1;
+        typeMap[r.type].amount += Number(r.amount) || 0;
+
+        offeringKeywordStats.forEach(stat => {
+          if (stat.keywords.some(kw => r.itemsSummary.includes(kw))) {
+            stat.count += 1;
+          }
+        });
+      });
+
+      const typeRows = Object.entries(typeMap).map(([type, data]) => `
+        <tr class="hover:bg-parchment/50">
+          <td class="py-2.5 px-3 font-bold text-plum-dark">【分類】${type}</td>
+          <td class="py-2.5 px-3 text-center font-medium">${data.count} 筆</td>
+          <td class="py-2.5 px-3 text-right font-serif-tc font-bold text-vermilion">NT$ ${data.amount.toLocaleString()}</td>
+        </tr>
       `).join('');
+
+      const keywordRows = offeringKeywordStats.map(s => `
+        <tr class="bg-emerald-50/40 hover:bg-emerald-50">
+          <td class="py-2 px-3 text-emerald-900">• ${s.label}</td>
+          <td class="py-2 px-3 text-center font-bold text-emerald-800">${s.count} 份</td>
+          <td class="py-2 px-3 text-right text-xs text-ink-muted">已計入上方祝壽總額</td>
+        </tr>
+      `).join('');
+
+      tbody.innerHTML = typeRows + keywordRows;
+    }
+
+    function exportRegistrationsCSV() {
+      const headers = ['憑證編號', '登記類別', '恭祝聖神', '功德主芳名', '聯絡電話', '居住地址', '供品與登記明細', '功德金額', '祈願疏文', '登錄時間'];
+      const rows = registrations.map(r => [
+        r.id,
+        r.type,
+        r.deity || '',
+        r.donor,
+        r.phone || '',
+        r.address || '',
+        r.itemsSummary,
+        r.amount,
+        r.wish || '',
+        r.timestamp
+      ]);
+
+      const csvContent = '\uFEFF' + [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `樹林慈雲宮_神明慶典祝壽供品統計表_${today}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載統計表 CSV 檔，可直接上傳至 Google Drive 試算表開啟！');
+    }
+
+    function copySheetTsvToClipboard() {
+      const headers = ['憑證編號', '登記類別', '恭祝聖神', '功德主芳名', '聯絡電話', '居住地址', '供品與登記明細', '功德金額', '祈願疏文', '登錄時間'];
+      const rows = registrations.map(r => [
+        r.id,
+        r.type,
+        r.deity || '',
+        r.donor,
+        r.phone || '',
+        r.address || '',
+        r.itemsSummary,
+        r.amount,
+        (r.wish || '').replace(/\n/g, ' '),
+        r.timestamp
+      ]);
+      const tsv = [headers, ...rows].map(r => r.join('\t')).join('\n');
+      const temp = document.createElement('textarea');
+      temp.value = tsv;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製表格資料！請直接打開 Google 試算表按 Ctrl+V（或 Cmd+V）貼上');
+      } catch (e) {
+        showToast('複製失敗，請改用「下載 Google 試算表 CSV 檔」');
+      }
+      document.body.removeChild(temp);
     }
 
     // -------------------- 8. MOBILE MENU & TOAST --------------------
