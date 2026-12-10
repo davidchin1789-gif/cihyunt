@@ -1287,18 +1287,22 @@
             </button>
           </div>
           <details class="text-xs text-ink-muted bg-parchment/70 p-3 rounded-xl border border-parchment-border">
-            <summary class="font-bold text-plum cursor-pointer">點此檢視：5 秒建立 Google Drive 試算表接收腳本（Apps Script 程式碼）</summary>
+            <summary class="font-bold text-plum cursor-pointer">點此檢視：5 秒建立 Google Drive 試算表接收腳本（含日期工作表編碼）</summary>
             <div class="mt-2 space-y-2">
-              <p>1. 在您的 Google 雲端硬碟建立一份新的「Google 試算表」，點選上方選單 <strong>擴充功能 → Apps Script</strong>。</p>
-              <p>2. 貼上以下程式碼並點選 <strong>部署 → 新增部署 → 類型選「網頁應用程式」→ 誰可以存取選「所有人」</strong>，複製產生的網址貼回上方欄位即可：</p>
-              <pre class="p-2.5 rounded-lg bg-plum-dark text-gold-light overflow-x-auto text-[11px] leading-relaxed select-all">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+              <p>1. 開啟您的 Google 試算表 Apps Script，貼上以下程式碼（會自動依當日日期 <code class="bg-white px-1 rounded">YYYYMMDD</code> 建立工作表分頁並記錄檔案編碼）：</p>
+              <pre class="p-2.5 rounded-lg bg-plum-dark text-gold-light overflow-x-auto text-[11px] leading-relaxed select-all">var SPREADSHEET_ID = "1_kQifY2x_wvCcMfpQzf77FL2BiKYxsuvGKArXS34_T8";
+
+function doPost(e) {
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var dateCode = Utilities.formatDate(new Date(), "Asia/Taipei", "yyyyMMdd");
+  var sheetName = "慈雲宮統計_" + dateCode;
+  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["憑證編號", "登記類別", "恭祝聖神", "功德主芳名", "聯絡電話", "居住地址", "供品明細", "功德金額", "祈願疏文", "登記時間"]);
+    sheet.appendRow(["日期檔案編碼", "憑證編號", "登記類別", "恭祝聖神", "功德主芳名", "聯絡電話", "居住地址", "供品明細", "功德金額", "祈願疏文", "登記時間"]);
   }
-  var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([data.id, data.type, data.deity || "", data.donor, data.phone || "", data.address || "", data.itemsSummary, data.amount, data.wish, data.timestamp]);
-  return ContentService.createTextOutput(JSON.stringify({status: "ok"})).setMimeType(ContentService.MimeType.JSON);
+  var data = (e && e.postData && e.postData.contents) ? JSON.parse(e.postData.contents) : { id: "TEST-" + dateCode, type: "連線測試", deity: "千手千眼觀世音菩薩", donor: "系統測試", itemsSummary: "測試成功", amount: 0, wish: "", timestamp: dateCode };
+  sheet.appendRow([dateCode, data.id, data.type, data.deity || "", data.donor, data.phone || "", data.address || "", data.itemsSummary, data.amount, data.wish, data.timestamp]);
+  return ContentService.createTextOutput(JSON.stringify({status: "ok", fileCode: dateCode})).setMimeType(ContentService.MimeType.JSON);
 }</pre>
             </div>
           </details>
@@ -3019,8 +3023,11 @@
     }
 
     function exportRegistrationsCSV() {
-      const headers = ['憑證編號', '登記類別', '恭祝聖神', '功德主芳名', '聯絡電話', '居住地址', '供品與登記明細', '功德金額', '祈願疏文', '登錄時間'];
+      const now = new Date();
+      const dateCode = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+      const headers = ['日期檔案編碼', '憑證編號', '登記類別', '恭祝聖神', '功德主芳名', '聯絡電話', '居住地址', '供品與登記明細', '功德金額', '祈願疏文', '登錄時間'];
       const rows = registrations.map(r => [
+        dateCode,
         r.id,
         r.type,
         r.deity || '',
@@ -3040,14 +3047,13 @@
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const today = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `樹林慈雲宮_神明慶典祝壽供品統計表_${today}.csv`;
+      a.download = `樹林慈雲宮_祝壽供品統計表_${dateCode}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('已下載統計表 CSV 檔，可直接上傳至 Google Drive 試算表開啟！');
+      showToast(`已下載統計表（檔案編碼：${dateCode}），可直接上傳至 Google Drive！`);
     }
 
     function copySheetTsvToClipboard() {
