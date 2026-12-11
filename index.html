@@ -587,6 +587,7 @@
             <option value="all">全部神明慶典（依農曆正月至十月順序排列）</option>
             <option value="玉皇大帝">玉皇大帝（農曆正月初九日聖誕萬壽）</option>
             <option value="福德正神">福德正神（農曆二月初二日／八月十五日聖誕）</option>
+            <option value="濟公禪師">濟公禪師（農曆二月初二日聖誕千秋）</option>
             <option value="九天玄女娘娘">九天玄女娘娘（二月十五聖誕／八月十八顯化日）</option>
             <option value="觀世音菩薩">觀世音菩薩（二月十九／六月十九／九月十九）</option>
             <option value="天官武財神">天官武財神（農曆三月十五日聖誕）</option>
@@ -689,6 +690,7 @@
                 <select id="gen-deity" required class="w-full px-4 py-3 rounded-xl bg-white border border-parchment-border text-sm sm:text-base font-medium focus:outline-none focus:border-plum">
                   <option value="玉皇大帝聖誕千秋（農曆正月初九日）">玉皇大帝聖誕千秋（農曆正月初九日）</option>
                   <option value="福德正神聖誕千秋（農曆二月初二日／八月十五日）">福德正神聖誕千秋（農曆二月初二日／八月十五日）</option>
+                  <option value="濟公禪師聖誕千秋（農曆二月初二日）">濟公禪師聖誕千秋（農曆二月初二日）</option>
                   <option value="九天玄女娘娘聖誕千秋（農曆二月十五日／八月十八日）">九天玄女娘娘聖誕千秋（農曆二月十五日／八月十八日）</option>
                   <option value="千手千眼觀世音菩薩聖誕千秋（農曆二月十九日）" selected>千手千眼觀世音菩薩聖誕千秋（農曆二月十九日）</option>
                   <option value="天官武財神聖誕千秋（農曆三月十五日）">天官武財神聖誕千秋（農曆三月十五日）</option>
@@ -1127,7 +1129,7 @@
         <div>
           <h4 class="font-serif-tc text-base font-bold text-gold-light mb-3">宮務與服務時間</h4>
           <ul class="space-y-2 text-sm text-parchment/80">
-            <li>• 每日參拜開放：06:30 – 21:00</li>
+            <li>• 週六參拜、問事開放：14:00 – 20:00</li>
             <li>• 線上登記：24小時開放祝壽供品、斗燈與贊普登記</li>
             <li>• 宮址：新北市樹林區（歡迎十方善信蒞臨參拜）</li>
           </ul>
@@ -2522,6 +2524,7 @@ function doGet(e) {
     const DEITY_MENU_CATEGORIES = [
       '玉皇大帝',
       '福德正神',
+      '濟公禪師',
       '九天玄女娘娘',
       '觀世音菩薩',
       '天官武財神',
@@ -2560,6 +2563,18 @@ function doGet(e) {
         highlight: '頭牙與中秋恭祝福德正神聖誕，敬獻祝壽果籃、發糕壽桃與清香鮮花，祈求闔家平安、生意興隆、財源廣進。',
         targetTab: 'general',
         presetDeity: '福德正神聖誕千秋（農曆二月初二日／八月十五日）',
+        featured: true
+      },
+      {
+        id: 'f-jigong',
+        lunarOrder: 202,
+        group: '濟公禪師',
+        lunar: '農曆二月初二日',
+        solarRef: '南屏道濟禪師・濟公活佛聖誕千秋',
+        deity: '濟公禪師聖誕千秋',
+        highlight: '恭祝濟公活佛禪師聖誕千秋，敬獻清茶、鮮花素果、壽桃與香塔，祈求禪師慈悲指點迷津、消災解厄、諸事順遂。',
+        targetTab: 'general',
+        presetDeity: '濟公禪師聖誕千秋（農曆二月初二日）',
         featured: true
       },
       {
