@@ -421,6 +421,155 @@
     </div>
   </section>
 
+  <!-- ==================== SECTION 1: 宮廟沿革 (TEMPLE HERITAGE) ==================== -->
+  <section id="history" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-10 sm:pb-14">
+    <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+      <span class="text-xs sm:text-sm font-bold tracking-[0.25em] text-vermilion uppercase">TEMPLE HERITAGE</span>
+      <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-plum-dark mt-2">宮廟沿革</h2>
+      <div class="w-20 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-3"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Narrative Card -->
+      <div class="lg:col-span-7 sacred-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sacred space-y-5 leading-relaxed">
+        <div class="flex items-center gap-3 border-b border-parchment-border pb-4">
+          <div class="w-12 h-12 rounded-2xl bg-plum text-gold-light font-serif-tc font-bold text-xl flex items-center justify-center shrink-0">慈雲</div>
+          <div>
+            <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-plum-dark">慈悲濟世・香火綿延</h3>
+            <p class="text-xs sm:text-sm text-ink-muted">創立於民國93年農曆3月19日（西元2004年）</p>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-ink/90">
+          <strong class="text-plum-dark">樹林慈雲宮（CIH YUN TEMPLE）</strong>創立於<strong class="text-vermilion">民國93年農曆3月19日</strong>，恭奉大慈大悲<strong class="text-plum-dark">千手千眼觀世音菩薩</strong>為鎮殿主神。創宮之初，承蒙菩薩慈悲顯化、護佑地方信眾，由十方善信大德同心發願籌建道場，秉持「<em>慈雲廣佈施甘露，法澤普照潤萬民</em>」之立宮宗旨，成為新北市樹林區重要的心靈寄託與信仰中心。
+        </p>
+
+        <p class="text-sm sm:text-base text-ink/90">
+          本宮殿堂莊嚴清淨，除主祀千手千眼觀世音菩薩外，亦同祀列位尊神護法，每年依循傳統道教科儀啟建<strong>農曆二月十九日觀世音菩薩聖誕祝壽大典</strong>、<strong>三月十九日開宮紀念宮慶</strong>、<strong>年度斗母星君禮斗法會</strong>及<strong>七月慶讚中元普渡法會</strong>，並長期推動愛心白米與冬令救濟，將宗教信仰化為祥和社會的暖流。
+        </p>
+
+        <!-- Embedded Sacred Shrine Photography Showcase inside Heritage Section -->
+        <div class="pt-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="font-serif-tc text-sm sm:text-base font-bold text-plum-dark flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-vermilion"></span>
+              <span>殿堂聖像巡禮（點擊聖像可放大瞻仰）</span>
+            </h4>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="requireAdmin(() => openUploadSacredModal())" class="admin-only-control hidden px-2.5 py-1 rounded-lg bg-plum text-gold-light text-xs font-bold hover:brightness-110 transition cursor-pointer">
+                ＋ 上傳聖像照片
+              </button>
+              <span id="heritage-photo-count" class="text-xs text-ink-muted">共 5 幀殿堂實景</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3" id="heritage-shrine-gallery">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <div class="p-3.5 rounded-xl bg-plum/5 border border-plum/15 text-center">
+            <p class="text-xs text-ink-muted">鎮殿主祀</p>
+            <p class="font-serif-tc font-bold text-plum-dark mt-0.5">千手千眼觀世音菩薩</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-gold/10 border border-gold/30 text-center">
+            <p class="text-xs text-ink-muted">開宮紀念</p>
+            <p class="font-serif-tc font-bold text-gold-dark mt-0.5">民國93年農曆3月19日</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-vermilion/5 border border-vermilion/15 text-center">
+            <p class="text-xs text-ink-muted">立宮精神</p>
+            <p class="font-serif-tc font-bold text-vermilion mt-0.5">聞聲救苦・慈悲濟世</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Timeline Milestones -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="sacred-card rounded-2xl p-5 shadow-sacred border-l-4 border-l-vermilion">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded bg-vermilion text-white text-xs font-bold">民國93年 農曆3月19日</span>
+            <span class="text-xs text-ink-muted">開宮肇基</span>
+          </div>
+          <h4 class="font-serif-tc text-lg font-bold text-plum-dark mt-2">樹林慈雲宮正式創立安座</h4>
+          <p class="text-xs sm:text-sm text-ink-muted mt-1">恭迎鎮殿千手千眼觀世音菩薩開光安座，開啟慈雲法脈、廣度十方善信。</p>
+        </div>
+
+        <div class="sacred-card rounded-2xl p-5 shadow-sacred border-l-4 border-l-gold">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded bg-gold text-plum-dark text-xs font-bold">歲時科儀</span>
+            <span class="text-xs text-ink-muted">禮斗延壽</span>
+          </div>
+          <h4 class="font-serif-tc text-lg font-bold text-plum-dark mt-2">啟建年度斗母星君禮斗法會</h4>
+          <p class="text-xs sm:text-sm text-ink-muted mt-1">設立平安斗、事業斗、文昌斗與財利斗，全年誦經祈福、消災延壽。</p>
+        </div>
+
+        <div class="sacred-card rounded-2xl p-5 shadow-sacred border-l-4 border-l-plum">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded bg-plum text-gold-light text-xs font-bold">慈善公益</span>
+            <span class="text-xs text-ink-muted">冥陽兩利</span>
+          </div>
+          <h4 class="font-serif-tc text-lg font-bold text-plum-dark mt-2">中元普渡贊普暨愛心白米捐贈</h4>
+          <p class="text-xs sm:text-sm text-ink-muted mt-1">匯集信眾贊普供品與平安白米，轉贈樹林在地弱勢家庭與社福團體。</p>
+        </div>
+
+        <div class="sacred-card rounded-2xl p-5 shadow-sacred border-l-4 border-l-gold-dark">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded bg-gold-dark text-white text-xs font-bold">數位護持</span>
+            <span class="text-xs text-ink-muted">雲端祈福</span>
+          </div>
+          <h4 class="font-serif-tc text-lg font-bold text-plum-dark mt-2">建置線上祝壽供品與芳名系統</h4>
+          <p class="text-xs sm:text-sm text-ink-muted mt-1">方便海內外善信隨時線上登記祝壽花果香塔、斗燈與中元贊普，即時生成祈福憑證。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Back-to-Top Button -->
+    <div class="mt-8 flex justify-end">
+      <a href="#hero" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-plum text-plum-dark hover:text-gold-light border border-parchment-border hover:border-gold text-xs font-bold shadow-sm transition">
+        <span>↑</span>
+        <span>回頁首</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: 慈雲記事 (CHRONICLES) ==================== -->
+  <section id="chronicles" class="bg-gradient-to-b from-[#F4ECE0] to-parchment py-12 sm:py-16 border-y border-parchment-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs sm:text-sm font-bold tracking-[0.25em] text-vermilion uppercase">TEMPLE CHRONICLES</span>
+          <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-plum-dark mt-1">慈雲記事</h2>
+          <p class="text-sm text-ink-muted mt-1">記錄本宮法會盛典、菩薩法語語錄、慈善愛心救濟與神恩感應紀實</p>
+        </div>
+
+        <!-- Category Filter Buttons + Admin Add Chronicle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterChronicles('all')" data-cat="all" class="chron-btn active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-plum text-gold-light shadow transition cursor-pointer">全部記事</button>
+          <button onclick="filterChronicles('慈雲語錄')" data-cat="慈雲語錄" class="chron-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-ink hover:bg-plum/10 border border-parchment-border transition cursor-pointer">慈雲語錄</button>
+          <button onclick="filterChronicles('法會盛典')" data-cat="法會盛典" class="chron-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-ink hover:bg-plum/10 border border-parchment-border transition cursor-pointer">法會盛典</button>
+          <button onclick="filterChronicles('慈善公益')" data-cat="慈善公益" class="chron-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-ink hover:bg-plum/10 border border-parchment-border transition cursor-pointer">慈善公益</button>
+          <button onclick="filterChronicles('神恩感應')" data-cat="神恩感應" class="chron-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-ink hover:bg-plum/10 border border-parchment-border transition cursor-pointer">神恩感應</button>
+          <button onclick="filterChronicles('宮務公告')" data-cat="宮務公告" class="chron-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-ink hover:bg-plum/10 border border-parchment-border transition cursor-pointer">宮務公告</button>
+          <button type="button" onclick="requireAdmin(() => openChronicleEditorModal())" class="admin-only-control hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-vermilion text-white shadow hover:brightness-110 transition cursor-pointer">
+            ＋ 新增圖文記事
+          </button>
+        </div>
+      </div>
+
+      <div id="chronicles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Section Back-to-Top Button -->
+      <div class="mt-8 flex justify-end">
+        <a href="#hero" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-plum text-plum-dark hover:text-gold-light border border-parchment-border hover:border-gold text-xs font-bold shadow-sm transition">
+          <span>↑</span>
+          <span>回頁首</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== SECTION 3: 神明慶典 (DEITY FESTIVALS) ==================== -->
   <section id="festivals" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
     <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
@@ -1284,6 +1433,7 @@
         <button type="button" onclick="testDriveWebhookConnection()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow cursor-pointer">
           🧪 測試雲端試算表連線
         </button>
+      </div>
       <div class="bg-white p-4 rounded-xl border border-parchment-border space-y-3">
         <div>
           <label class="block text-xs font-bold text-plum-dark mb-1">2026 年度（民國115年）Google Apps Script 網頁應用程式網址</label>
